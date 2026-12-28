@@ -44,7 +44,6 @@ jobs:
           echo "storePassword=${{ secrets.KEYSTORE_PASSWORD }}" >> simple_live_app/android/key.properties
           echo "keyPassword=${{ secrets.KEY_PASSWORD }}" >> simple_live_app/android/key.properties
           echo "keyAlias=release_key" >> simple_live_app/android/key.properties
-
       # 设置JAVA环境
       - uses: actions/setup-java@v4
         with:
@@ -68,7 +67,6 @@ jobs:
         run: |
           cd simple_live_app
           flutter pub get
-
       # 安装appdmg npm install -g appdmg
       - name: Install appdmg
         run: npm install -g appdmg
@@ -82,7 +80,6 @@ jobs:
         run: |
           cd simple_live_app
           flutter build apk --release --split-per-abi
-
       #上传Artifacts
       - name: Upload APK to Artifacts
         uses: actions/upload-artifact@v4
